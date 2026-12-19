@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="t">Vivek Bisht, backend developer</title>
+  <desc id="d">An animated laptop follows one order from a Spring Boot endpoint, to a Twilio text, to live tracking, to delivery. A coffee cup with Vivek written on it steams beside it.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .ch { opacity: 0; animation: show 14s infinite; }
+    .c1 { animation-delay: 0s } .c2 { animation-delay: 3.5s } .c3 { animation-delay: 7s } .c4 { animation-delay: 10.5s }
+    @keyframes show { 0% {opacity:0} 2% {opacity:1} 23% {opacity:1} 25% {opacity:0} 100% {opacity:0} }
+
+    .pop { transform-box: fill-box; animation-duration: 3.5s; animation-iteration-count: infinite; animation-fill-mode: both; animation-timing-function: cubic-bezier(.34,1.45,.64,1); }
+    .l { transform-origin: left center } .r { transform-origin: right center } .m { transform-origin: center }
+    .p1 { animation-name: p1 } .p2 { animation-name: p2 } .p3 { animation-name: p3 }
+    @keyframes p1 { 0%,6% {opacity:0; transform:scale(.6)} 14%,100% {opacity:1; transform:scale(1)} }
+    @keyframes p2 { 0%,36% {opacity:0; transform:scale(.6)} 44%,100% {opacity:1; transform:scale(1)} }
+    @keyframes p3 { 0%,64% {opacity:0; transform:scale(.6)} 72%,100% {opacity:1; transform:scale(1)} }
+
+    .f { animation-duration: 3.5s; animation-iteration-count: infinite; animation-fill-mode: both; }
+    .f1 { animation-name: f1 } .f2 { animation-name: f2 } .f3 { animation-name: f3 } .f4 { animation-name: f4 }
+    @keyframes f1 { 0%,4% {opacity:0} 10%,100% {opacity:1} }
+    @keyframes f2 { 0%,26% {opacity:0} 32%,100% {opacity:1} }
+    @keyframes f3 { 0%,48% {opacity:0} 54%,100% {opacity:1} }
+    @keyframes f4 { 0%,68% {opacity:0} 74%,100% {opacity:1} }
+
+    .bar { transform-box: fill-box; transform-origin: left center; animation: grow 3.5s infinite both cubic-bezier(.45,.05,.2,1); }
+    @keyframes grow { 0%,6% {transform:scaleX(0)} 90%,100% {transform:scaleX(1)} }
+    .rider { animation: ride 3.5s infinite both cubic-bezier(.45,.05,.2,1); }
+    @keyframes ride { 0%,6% {transform:translateX(0)} 90%,100% {transform:translateX(400px)} }
+
+    .steam { fill: none; stroke: #8e8e93; stroke-width: 4; stroke-linecap: round; opacity: 0; animation: steam 2.6s infinite ease-out; }
+    @keyframes steam { 0% {opacity:0; transform:translateY(8px)} 40% {opacity:.8} 100% {opacity:0; transform:translateY(-16px)} }
+    .live { animation: live 2s infinite ease-in-out; }
+    @keyframes live { 0%,100% {opacity:1} 50% {opacity:.35} }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ch, .pop, .f, .bar, .rider, .steam, .live { animation: none !important; }
+      .c1 { opacity: 1 } .steam { opacity: .6 }
+    }
+  </style>
+  <defs>
+    <clipPath id="card"><rect width="860" height="460" rx="28"/></clipPath>
+    <clipPath id="screen"><rect width="500" height="195" rx="6"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="860" height="460" fill="#f2f2f7"/>
+
+    <!-- Title -->
+    <text x="48" y="92" font-size="46" font-weight="700" letter-spacing="-1.2" fill="#000">Vivek Bisht</text>
+    <text x="48" y="126" font-size="18" fill="#636366">Backend developer from India.</text>
+    <text x="48" y="150" font-size="18" fill="#636366">I build delivery and messaging systems with Spring Boot.</text>
+
+    <!-- Island pill -->
+    <g transform="translate(676 40)">
+      <rect width="136" height="34" rx="17" fill="#000"/>
+      <circle class="live" cx="24" cy="17" r="5" fill="#30d158"/>
+      <text x="40" y="22" font-size="14" font-weight="600" fill="#fff">Spring Boot</text>
+    </g>
+
+    <!-- Table -->
+    <rect x="600" y="366" width="260" height="94" fill="#e5e5ea"/>
+    <rect x="600" y="366" width="260" height="3" fill="#1c1c1e"/>
+
+    <!-- Laptop -->
+    <rect x="48" y="184" width="520" height="215" rx="16" fill="#1c1c1e"/>
+    <path d="M24 402 H592 a0 0 0 0 1 0 0 v2 a8 8 0 0 1 -8 8 H32 a8 8 0 0 1 -8 -8 z" fill="#c7c7cc"/>
+    <rect x="268" y="402" width="80" height="5" rx="2.5" fill="#aeaeb2"/>
+
+    <g transform="translate(58 194)" clip-path="url(#screen)">
+      <!-- 1. Order arrives -->
+      <g class="ch c1">
+        <rect width="500" height="195" fill="#2c2c2e"/>
+        <rect width="500" height="26" fill="#3a3a3c"/>
+        <text x="250" y="17" font-size="11" text-anchor="middle" fill="#aeaeb2">localhost:8080/orders</text>
+        <g class="mono" font-size="15" fill="#fff">
+          <text class="f f1" x="20" y="62"><tspan fill="#30d158">$</tspan> curl -X POST /orders</text>
+          <text class="f f2" x="20" y="95" fill-opacity=".6">INSERT INTO orders ...</text>
+          <text class="f f3" x="20" y="128"><tspan fill="#30d158">201</tspan> Created</text>
+          <text class="f f4" x="36" y="156" fill-opacity=".8">{ "id": 4821, "status": "PLACED" }</text>
+        </g>
+      </g>
+      <!-- 2. Text message -->
+      <g class="ch c2">
+        <rect width="500" height="195" fill="#fff"/>
+        <rect width="500" height="26" fill="#e5e5ea"/>
+        <text x="250" y="17" font-size="11" text-anchor="middle" fill="#636366">Messages</text>
+        <g class="pop l p1"><rect x="20" y="42" width="236" height="36" rx="18" fill="#e9e9eb"/><text x="36" y="65" font-size="14" fill="#000">Order #4821 is confirmed.</text></g>
+        <g class="pop l p2"><rect x="20" y="88" width="236" height="36" rx="18" fill="#e9e9eb"/><text x="36" y="111" font-size="14" fill="#000">Your rider has picked it up.</text></g>
+        <g class="pop r p3"><rect x="316" y="134" width="164" height="36" rx="18" fill="#0a84ff"/><text x="336" y="157" font-size="14" fill="#fff">Great, thank you!</text></g>
+      </g>
+      <!-- 3. Live tracking -->
+      <g class="ch c3">
+        <rect width="500" height="195" fill="#f2f2f7"/>
+        <rect width="500" height="26" fill="#e5e5ea"/>
+        <text x="250" y="17" font-size="11" text-anchor="middle" fill="#636366">ws://localhost:8080/track</text>
+        <text x="250" y="78" font-size="18" font-weight="600" text-anchor="middle" fill="#000">Rider is 6 minutes away</text>
+        <rect x="50" y="116" width="400" height="8" rx="4" fill="#d1d1d6"/>
+        <rect class="bar" x="50" y="116" width="400" height="8" rx="4" fill="#0a84ff"/>
+        <circle class="rider" cx="50" cy="120" r="11" fill="#0a84ff" stroke="#fff" stroke-width="4"/>
+      </g>
+      <!-- 4. Delivered -->
+      <g class="ch c4">
+        <rect width="500" height="195" fill="#fff"/>
+        <rect width="500" height="26" fill="#e5e5ea"/>
+        <text x="250" y="17" font-size="11" text-anchor="middle" fill="#636366">localhost:3000</text>
+        <g class="pop m p1">
+          <circle cx="250" cy="90" r="36" fill="#30d158"/>
+          <path d="M233 91 l12 12 l23 -25" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text x="250" y="165" font-size="24" font-weight="700" text-anchor="middle" fill="#000">Delivered</text>
+      </g>
+    </g>
+
+    <!-- Captions -->
+    <g font-size="14" text-anchor="middle" fill="#636366">
+      <text class="ch c1" x="308" y="440">A Spring Boot endpoint takes the order and stores it in MySQL.</text>
+      <text class="ch c2" x="308" y="440">Twilio sends the text the moment the status changes.</text>
+      <text class="ch c3" x="308" y="440">Next: live tracking with WebSockets, which I am learning now.</text>
+      <text class="ch c4" x="308" y="440">The order closes out. One codebase, start to finish.</text>
+    </g>
+
+    <!-- Coffee cup -->
+    <g>
+      <path class="steam" d="M672 262 c-8 -10 8 -18 0 -28" style="animation-delay:0s"/>
+      <path class="steam" d="M694 262 c-8 -10 8 -18 0 -28" style="animation-delay:.8s"/>
+      <path class="steam" d="M716 262 c-8 -10 8 -18 0 -28" style="animation-delay:1.6s"/>
+      <ellipse cx="692" cy="360" rx="64" ry="8" fill="#fff" stroke="#1c1c1e" stroke-width="3"/>
+      <path d="M734 290 h16 a17 17 0 0 1 0 36 h-16" fill="none" stroke="#1c1c1e" stroke-width="4"/>
+      <rect x="650" y="272" width="84" height="84" rx="14" fill="#fff" stroke="#1c1c1e" stroke-width="4"/>
+      <text x="692" y="322" font-size="20" font-weight="700" text-anchor="middle" fill="#1c1c1e">Vivek</text>
+    </g>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5MjU5OWE0Yy1hZjg0LTQzZjQtYmFjOC1hZDU0OWQzMDRiMzcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaP1h8P5iJ6I19VVp6ZvGfqwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozYzA0ZjdiNi01NGQ0LTQzN2UtYjBiYy0xY2M3MmI2YmRlNjJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoN4NLzk67Ic0bg7IoKrpa1AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggmQs0BS70YtyK+AggWYAOxpulZ3+DQ1agAzQRp8qoEkKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOVcpPtZ0fl7tFX6lwW9yyMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFnKfpEiwZnHJCVmph1Xj8VJCeZWkk//TWCH3mMfU6wGZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSFLZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjkyNTk5YTRjLWFmODQtNDNmNC1iYWM4LWFkNTQ5ZDMwNGIzNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjlkZWZiNjljLTI3OTktNDI2Yy05OWY4LTIwZjM5NmJmZmU2YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCZCzQFLvRi3Ir4CCBZgA7Gm6Vnf4NDVqADNBGnyqgSQqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggWpsOZowYEtj3e4o53T8FhcNBMqNJIZ7jkY9WRRJybMGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggFBT0R/uVr/HWyGz9okRDYvR85SOXKdNP93Xp95KFg3l0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQH64rElY9Jfj6GAdmxB+VpoLFdTOmZs+7hsHJWyK1BpAHeCUeLU+88fHDL9AizBdZwq6QIjHAGG25FyPE9JS58k=</c2pa:manifest></metadata></svg>
