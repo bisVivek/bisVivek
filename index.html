@@ -190,16 +190,29 @@
   }
   const mountAll = theme => Promise.allSettled([...document.querySelectorAll('[data-svg]')].map(h => mount(h, theme)));
 
-  button.setAttribute('aria-checked', root.dataset.theme === 'dark');
+  // `wanted` flips on every click, so a quick second click still counts while graphics are loading.
+  let wanted = root.dataset.theme, fade;
+  const loadAll = theme => Promise.allSettled([...document.querySelectorAll('[data-svg]')].map(h => load(h.dataset.svg, theme)));
+  button.setAttribute('aria-checked', wanted === 'dark');
   button.addEventListener('click', async () => {
-    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark', box = button.getBoundingClientRect();
-    root.style.setProperty('--x', box.left + box.width / 2 + 'px'); root.style.setProperty('--y', box.top + box.height / 2 + 'px');
-    await Promise.allSettled([...document.querySelectorAll('[data-svg]')].map(h => load(h.dataset.svg, theme)));
-    const apply = () => { root.dataset.theme = theme; button.setAttribute('aria-checked', theme === 'dark'); return mountAll(theme); };
-    document.startViewTransition ? document.startViewTransition(apply) : apply();
+    const theme = wanted = wanted === 'dark' ? 'light' : 'dark', box = button.getBoundingClientRect();
+    button.setAttribute('aria-checked', theme === 'dark');
     try { localStorage.setItem('theme', theme); } catch (e) {}
+    root.style.setProperty('--x', box.left + box.width / 2 + 'px'); root.style.setProperty('--y', box.top + box.height / 2 + 'px');
+    await loadAll(theme);
+    if (wanted !== theme || root.dataset.theme === theme) return;
+    const apply = () => { root.dataset.theme = wanted; return mountAll(wanted); };
+    if (!document.startViewTransition) return apply();
+    fade?.skipTransition();
+    fade = document.startViewTransition(apply);
+    fade.ready.catch(() => {});
   });
-  mountAll(root.dataset.theme);
+  // While the reveal plays, the browser sends clicks to the page itself. Pass on the ones over the switch.
+  root.addEventListener('click', e => {
+    const box = button.getBoundingClientRect();
+    if (e.target === root && e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom) button.click();
+  });
+  mountAll(wanted).then(() => loadAll(wanted === 'dark' ? 'light' : 'dark'));
 
   // Coffee wall: issues the owner has labelled "approved". Everything is inserted as plain text.
   const drinks = { Espresso: '#4a2815', Cappuccino: '#c98545', Latte: '#e0b080', 'Cold coffee': '#8a5a35', Chai: '#cf8a4a', 'Just water': '#9fd3e6' };
