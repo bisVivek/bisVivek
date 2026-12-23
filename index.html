@@ -15,18 +15,22 @@
   [data-theme=dark] { --page:#0a1813; --panel:#0f231c; --text:#f0f6ea; --mute:#a9c2b4; --line:#24483b; --link:#c5e478; --pill:#2b5043; color-scheme:dark; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--page); color:var(--text); font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
-  main { max-width:960px; margin:0 auto; padding:20px 20px 72px; }
+  main { max-width:960px; margin:0 auto; padding:8px 20px 72px; }
   a { color:var(--link); text-underline-offset:3px; }
   :focus-visible { outline:3px solid var(--link); outline-offset:3px; border-radius:8px; }
-  header { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:20px; }
-  .switch { position:relative; width:84px; height:44px; border:0; border-radius:22px; background:var(--pill); cursor:pointer; padding:0; }
-  .switch span { position:absolute; top:5px; left:5px; width:34px; height:34px; border-radius:50%; background:var(--knob); display:grid; place-items:center; transition:transform .45s cubic-bezier(.3,1.5,.5,1); }
-  [data-theme=dark] .switch span { transform:translateX(40px) rotate(360deg); }
-  .switch svg { width:20px; height:20px; grid-area:1/1; transition:opacity .25s; }
-  .moon, [data-theme=dark] .sun { opacity:0; }
-  [data-theme=dark] .moon { opacity:1; }
-  .scene { position:relative; }
-  .scene > div { aspect-ratio:var(--r); }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 -20px 12px; padding:10px 20px; position:sticky; top:0; z-index:5; background:var(--page); }
+  .switch { position:relative; display:grid; grid-template-columns:1fr 1fr; width:204px; height:48px; border:0; border-radius:24px; background:var(--panel); color:var(--text); cursor:pointer; padding:0; font:600 16px/1 inherit; font-family:inherit; box-shadow:inset 0 0 0 1.5px var(--line); touch-action:manipulation; }
+  .switch::before { content:""; position:absolute; inset:4px auto 4px 4px; width:98px; border-radius:20px; background:var(--knob); transition:transform .45s cubic-bezier(.3,1.4,.5,1); }
+  [data-theme=dark] .switch::before { transform:translateX(98px); }
+  .switch span { position:relative; display:flex; align-items:center; justify-content:center; gap:7px; }
+  .switch svg { width:19px; height:19px; transition:transform .45s cubic-bezier(.3,1.5,.5,1); }
+  .switch:hover .sun { transform:rotate(60deg) scale(1.12); }
+  .switch:hover .moon { transform:rotate(-20deg) scale(1.12); }
+  [data-theme=dark] .switch span:last-child { color:#12332a; }
+  .tip { position:absolute; z-index:2; padding:8px 13px; border-radius:12px; background:var(--pill); color:#fff; font-size:15px; font-weight:600; line-height:1.2; white-space:nowrap; pointer-events:none; opacity:0; transform:translate(-50%,-80%) scale(.85); transition:opacity .15s, transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .tip.on { opacity:1; transform:translate(-50%,-100%); }
+  .scene { position:relative; overflow-x:clip; }
+  .scene > [data-svg] { aspect-ratio:var(--r); }
   .scene > a { position:absolute; border-radius:99px; }
   .hint { margin:10px 4px 36px; color:var(--mute); font-size:16px; }
   h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -42,25 +46,25 @@
   ::view-transition-old(root) { animation:none; }
   ::view-transition-new(root) { animation:reveal .6s cubic-bezier(.5,0,.2,1); }
   @keyframes reveal { from { clip-path:circle(0 at var(--x) var(--y)); } to { clip-path:circle(150vmax at var(--x) var(--y)); } }
-  @media (prefers-reduced-motion:reduce) { ::view-transition-new(root) { animation:none; } .switch span, .cards img { transition:none; } }
+  @media (prefers-reduced-motion:reduce) { ::view-transition-new(root) { animation:none; } .switch::before, .switch svg, .cards img, .tip { transition:none; } }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <a href="https://github.com/bisVivek">Back to GitHub</a>
-    <button class="switch" type="button" role="switch" aria-label="Dark mode"><span>
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#12332a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#12332a"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="#12332a" aria-hidden="true"><path d="M14 3a9.500 9.500 0 1 0 7 13A8.500 8.500 0 0 1 14 3z"/></svg>
-    </span></button>
+    <a href="https://github.com/bisVivek">GitHub</a>
+    <button class="switch" type="button" role="switch" aria-label="Dark mode">
+      <span><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5"/></svg>Light</span>
+      <span><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3a9.500 9.500 0 1 0 7 13A8.500 8.500 0 0 1 14 3z"/></svg>Dark</span>
+    </button>
   </header>
   <h1>Vivek Bisht, full stack app developer</h1>
 
   <div class="scene" style="--r:860/520"><div data-svg="hero"></div></div>
-  <p class="hint" id="spills" aria-live="polite">Click the coffee cup. Carefully.</p>
+  <p class="hint" id="spills" aria-live="polite">Hover over the coffee cup, or click to spill it.</p>
 
   <div class="scene" style="--r:860/280"><div data-svg="resume"></div><a href="Vivek-Bisht-Resume.pdf" download aria-label="Download my resume as a PDF" style="left:5.300%;top:57%;width:26%;height:20.200%"></a></div>
-  <p class="hint">Click the cat to make her jump.</p>
+  <p class="hint">The cat watches your cursor. Click her to make her jump.</p>
 
   <h2>Live projects</h2>
   <div class="cards">
@@ -72,7 +76,7 @@
 
   <h2>My journey</h2>
   <div class="scene" style="--r:860/392"><div data-svg="journey"></div></div>
-  <p class="hint">Click the robot for a dance. The plant grows a leaf for each job, and its flower spins.</p>
+  <p class="hint">The robot watches you too. Click it for a dance, or click the plant to spin its flower.</p>
 
   <h2>Tools I use</h2>
   <div class="scene" style="--r:860/408;margin-bottom:24px"><div data-svg="stack"></div></div>
@@ -83,7 +87,7 @@
 </main>
 <script>
   const root = document.documentElement, button = document.querySelector('.switch'), hint = document.getElementById('spills');
-  const files = {}, spots = { cupg: ['go-cup', 5500, 'Spill the coffee'], cat: ['go-cat', 2300, 'Make the cat jump'], bot: ['go-bot', 2500, 'Make the robot dance'], plant: ['go-plant', 1700, 'Spin the flower'] };
+  const files = {}, spots = { cupg: ['go-cup', 5500, 'Spill the coffee', 'Careful, it tips'], cat: ['go-cat', 2300, 'Make the cat jump', 'Purr. Click me'], bot: ['go-bot', 2500, 'Make the robot dance', 'Hi! Want a dance?'], plant: ['go-plant', 1700, 'Spin the flower', 'Growing since 2024'] };
   let spills = 0;
   const load = (name, theme) => files[name + theme] ||= fetch(`assets/${name}-${theme}.svg`).then(r => { if (!r.ok) throw Error(r.status); return r.text(); });
 
@@ -95,12 +99,41 @@
     if (id === 'cupg') { spills++; hint.textContent = spills === 1 ? 'Spilled it. A refill is on the way.' : `Cups spilled: ${spills}`; }
   }
 
+  function showTip(host, spot, id) {
+    const scene = host.parentElement, tip = scene.querySelector('.tip') || scene.appendChild(Object.assign(document.createElement('div'), { className: 'tip' }));
+    tip.setAttribute('aria-hidden', 'true'); tip.textContent = spots[id][3];
+    const a = scene.getBoundingClientRect(), b = spot.getBoundingClientRect(), half = tip.offsetWidth / 2;
+    tip.style.left = Math.min(a.width - half - 4, Math.max(half + 4, b.left - a.left + b.width / 2)) + 'px';
+    tip.style.top = Math.max(tip.offsetHeight + 4, b.top - a.top - 6) + 'px';
+    tip.classList.add('on');
+  }
+  const hideTip = host => host.parentElement.querySelector('.tip')?.classList.remove('on');
+
+  // The cat's and robot's eyes follow the pointer.
+  let looking = 0;
+  addEventListener('pointermove', e => {
+    if (looking) return;
+    looking = requestAnimationFrame(() => {
+      looking = 0;
+      for (const [name, sel, reachX, reachY, up] of [['resume', '.pu', 3.5, 2, .3], ['journey', '.by', 8, 4, .22]]) {
+        const eyes = document.querySelector(`[data-svg=${name}]`).shadowRoot?.querySelector(sel);
+        if (!eyes) continue;
+        const box = eyes.closest('[role=button]').getBoundingClientRect(), dx = e.clientX - box.left - box.width / 2, dy = e.clientY - box.top - box.height * up, far = Math.max(90, Math.hypot(dx, dy));
+        eyes.classList.add('look');
+        eyes.style.transform = `translate(${(dx / far * reachX).toFixed(1)}px, ${(dy / far * reachY).toFixed(1)}px)`;
+      }
+    });
+  });
+
   // Each graphic gets its own shadow root so their styles and ids stay separate.
   async function mount(host, theme) {
     const text = await load(host.dataset.svg, theme);
     if (root.dataset.theme !== theme) return;
     const shadow = host.shadowRoot || host.attachShadow({ mode: 'open' });
-    shadow.innerHTML = '<style>svg{display:block;width:100%;height:auto}[role=button]:focus{outline:none}[role=button]:focus-visible{outline:3px solid #c5e478;outline-offset:2px}</style>' + text;
+    shadow.innerHTML = '<style>svg{display:block;width:100%;height:auto}[role=button]:focus{outline:none}' +
+      '#cat:hover .tail{animation-duration:.55s}#cat:hover .paw{animation-duration:.9s}#cupg:hover .wv{animation-duration:.6s!important}#bot:hover .ar{animation-duration:1.3s}#bot:hover .bh{animation-duration:.6s}' +
+      '.look{transition:transform .12s linear;animation:none!important}@media (prefers-reduced-motion:reduce){.look{transition:none}}' +
+      '[role=button]:focus-visible{outline:3px solid #c5e478;outline-offset:2px}</style>' + text;
     const svg = shadow.querySelector('svg');
     svg.setAttribute('role', 'group');
     for (const id in spots) {
@@ -108,6 +141,10 @@
       if (!spot) continue;
       spot.setAttribute('role', 'button'); spot.setAttribute('tabindex', '0'); spot.setAttribute('aria-label', spots[id][2]);
       spot.addEventListener('click', () => play(svg, id));
+      spot.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') showTip(host, spot, id); });
+      spot.addEventListener('pointerleave', () => hideTip(host));
+      spot.addEventListener('focus', () => { if (spot.matches(':focus-visible')) showTip(host, spot, id); });
+      spot.addEventListener('blur', () => hideTip(host));
       spot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(svg, id); } });
     }
   }
