@@ -70,9 +70,24 @@ Also: [Shift Fiji](https://play.google.com/store/apps/details?id=com.application
 </p>
 
 <p align="center">
+  <a href="https://github.com/bisVivek/bisVivek/issues/new?template=note.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/note-dark.svg" /><img src="assets/note-light.svg" alt="Leave a note and add your cup to my coffee wall" width="100%" /></picture></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/bisVivek/bisVivek"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/star-dark.svg" /><img src="assets/star-light.svg" alt="Enjoyed the coffee? Drop a star on this repo." width="100%" /></picture></a>
 </p>
 
 ### Say hello
 
 [Email](mailto:vivek5832017@gmail.com) · [LinkedIn](https://www.linkedin.com/in/vivek-bisht-5832017vb/) · [Portfolio](https://vbportfolio.nextechzz.com/) · [Instagram](https://instagram.com/bis.vivek)
+
+### Use this design
+
+The code and animations are open source under the [MIT license](LICENSE). My name, resume, work history and project details are not included.
+
+1. Fork this repo, or copy its files into a public repo named after your GitHub username.
+2. Delete `Vivek-Bisht-Resume.pdf`.
+3. Put your own details in `README.md`, `index.html`, the graphics in `assets/` and the forms in `.github/`.
+4. In **Settings → Pages**, deploy from `main` and `/ (root)` to publish the interactive page.
+
+Found a problem or have an idea? [Open an issue](https://github.com/bisVivek/bisVivek/issues/new/choose) or read the [contributing guide](CONTRIBUTING.md).

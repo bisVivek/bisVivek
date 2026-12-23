@@ -1,0 +1,34 @@
+name: Leave a note
+description: Add your cup to the coffee wall
+title: "Note: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for stopping by. This note is public. Once Vivek approves it, your cup appears on the [coffee wall](https://bisvivek.github.io/bisVivek/#wall) with your GitHub name and photo.
+  - type: textarea
+    id: message
+    attributes:
+      label: Your message
+      description: Plain text, up to 240 characters.
+      placeholder: Say hi, share feedback or suggest an idea.
+    validations:
+      required: true
+  - type: dropdown
+    id: coffee
+    attributes:
+      label: Your drink
+      options:
+        - Espresso
+        - Cappuccino
+        - Latte
+        - Cold coffee
+        - Chai
+        - Just water
+    validations:
+      required: true
+  - type: input
+    id: building
+    attributes:
+      label: What are you building?
+      placeholder: A Flutter app for my college club
