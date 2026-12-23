@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivek Bisht, full stack app developer</title>
+<meta name="description" content="Flutter apps, Next.js sites and Spring Boot backends by Vivek Bisht. Developer of 11Deeds, 11Jobs and 11Resume.">
+<link rel="icon" href="assets/icon-deeds.svg" type="image/svg+xml">
+<script>
+  try { var saved = localStorage.getItem('theme'); } catch (e) {}
+  document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<style>
+  :root { --page:#f6faf4; --panel:#e6efe3; --text:#12332a; --mute:#466257; --line:#cfdccd; --link:#1f6f5c; --pill:#12332a; --knob:#c5e478; color-scheme:light; }
+  [data-theme=dark] { --page:#0a1813; --panel:#0f231c; --text:#f0f6ea; --mute:#a9c2b4; --line:#24483b; --link:#c5e478; --pill:#2b5043; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--text); font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:20px 20px 72px; }
+  a { color:var(--link); text-underline-offset:3px; }
+  :focus-visible { outline:3px solid var(--link); outline-offset:3px; border-radius:8px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:20px; }
+  .switch { position:relative; width:84px; height:44px; border:0; border-radius:22px; background:var(--pill); cursor:pointer; padding:0; }
+  .switch span { position:absolute; top:5px; left:5px; width:34px; height:34px; border-radius:50%; background:var(--knob); display:grid; place-items:center; transition:transform .45s cubic-bezier(.3,1.5,.5,1); }
+  [data-theme=dark] .switch span { transform:translateX(40px) rotate(360deg); }
+  .switch svg { width:20px; height:20px; grid-area:1/1; transition:opacity .25s; }
+  .moon, [data-theme=dark] .sun { opacity:0; }
+  [data-theme=dark] .moon { opacity:1; }
+  .scene { position:relative; }
+  .scene > div { aspect-ratio:var(--r); }
+  .scene > a { position:absolute; border-radius:99px; }
+  .hint { margin:10px 4px 36px; color:var(--mute); font-size:16px; }
+  h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  h2 { font-size:26px; letter-spacing:-.02em; margin:0 0 16px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:16px; margin-bottom:44px; }
+  .cards article { display:flex; gap:18px; background:var(--panel); border-radius:20px; padding:20px; }
+  .cards img { width:60px; height:60px; flex:none; transition:transform .35s cubic-bezier(.3,1.6,.5,1); }
+  .cards article:hover img { transform:rotate(-8deg) scale(1.12); }
+  .cards h3 { margin:0; font-size:19px; }
+  .cards p { margin:2px 0 8px; color:var(--mute); font-size:16px; }
+  .links { display:flex; flex-wrap:wrap; gap:4px 16px; }
+  footer { border-top:1px solid var(--line); padding-top:24px; }
+  ::view-transition-old(root) { animation:none; }
+  ::view-transition-new(root) { animation:reveal .6s cubic-bezier(.5,0,.2,1); }
+  @keyframes reveal { from { clip-path:circle(0 at var(--x) var(--y)); } to { clip-path:circle(150vmax at var(--x) var(--y)); } }
+  @media (prefers-reduced-motion:reduce) { ::view-transition-new(root) { animation:none; } .switch span, .cards img { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="https://github.com/bisVivek">Back to GitHub</a>
+    <button class="switch" type="button" role="switch" aria-label="Dark mode"><span>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#12332a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#12332a"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="#12332a" aria-hidden="true"><path d="M14 3a9.500 9.500 0 1 0 7 13A8.500 8.500 0 0 1 14 3z"/></svg>
+    </span></button>
+  </header>
+  <h1>Vivek Bisht, full stack app developer</h1>
+
+  <div class="scene" style="--r:860/520"><div data-svg="hero"></div></div>
+  <p class="hint" id="spills" aria-live="polite">Click the coffee cup. Carefully.</p>
+
+  <div class="scene" style="--r:860/280"><div data-svg="resume"></div><a href="Vivek-Bisht-Resume.pdf" download aria-label="Download my resume as a PDF" style="left:5.300%;top:57%;width:26%;height:20.200%"></a></div>
+  <p class="hint">Click the cat to make her jump.</p>
+
+  <h2>Live projects</h2>
+  <div class="cards">
+    <article><img src="assets/icon-deeds.svg" alt=""><div><h3>11Deeds</h3><p>Work clock, tasks, reports and team chat for companies.</p><div class="links"><a href="https://apps.apple.com/us/app/11deeds/id6838706542">App Store</a><a href="https://play.google.com/store/apps/details?id=com.elevendeeds.app">Play Store</a></div></div></article>
+    <article><img src="assets/icon-jobs.svg" alt=""><div><h3>11Jobs</h3><p>Job and internship search with skills match and in-app assessments.</p><div class="links"><a href="https://apps.apple.com/us/app/11jobs-jobs-internships/id6839947465">App Store</a><a href="https://play.google.com/store/apps/details?id=com.application.elevenjobs">Play Store</a></div></div></article>
+    <article><img src="assets/icon-resume.svg" alt=""><div><h3>11Resume</h3><p>Resume builder with AI editing and an ATS score checker. Mobile app coming soon.</p><div class="links"><a href="https://11resume.com/">Website</a></div></div></article>
+    <article><img src="assets/icon-shop.svg" alt=""><div><h3>Zofanso and Erizo</h3><p>Multi-vendor shopping apps with live order and delivery tracking.</p><div class="links"><a href="https://play.google.com/store/apps/details?id=com.frantic.safemax.user">Zofanso</a><a href="https://erizo.in/">Erizo website</a><a href="https://play.google.com/store/apps/details?id=com.erizo.user">Erizo app</a></div></div></article>
+  </div>
+
+  <h2>My journey</h2>
+  <div class="scene" style="--r:860/392"><div data-svg="journey"></div></div>
+  <p class="hint">Click the robot for a dance. The plant grows a leaf for each job, and its flower spins.</p>
+
+  <h2>Tools I use</h2>
+  <div class="scene" style="--r:860/408;margin-bottom:24px"><div data-svg="stack"></div></div>
+
+  <div class="scene" style="--r:860/240;margin-bottom:40px"><div data-svg="star"></div><a href="https://github.com/bisVivek/bisVivek" aria-label="Star this repo on GitHub" style="left:5.300%;top:60%;width:18.200%;height:23.400%"></a></div>
+
+  <footer class="links"><a href="mailto:vivek5832017@gmail.com">Email</a><a href="https://www.linkedin.com/in/vivek-bisht-5832017vb/">LinkedIn</a><a href="https://vbportfolio.nextechzz.com/">Portfolio</a><a href="https://instagram.com/bis.vivek">Instagram</a></footer>
+</main>
+<script>
+  const root = document.documentElement, button = document.querySelector('.switch'), hint = document.getElementById('spills');
+  const files = {}, spots = { cupg: ['go-cup', 5500, 'Spill the coffee'], cat: ['go-cat', 2300, 'Make the cat jump'], bot: ['go-bot', 2500, 'Make the robot dance'], plant: ['go-plant', 1700, 'Spin the flower'] };
+  let spills = 0;
+  const load = (name, theme) => files[name + theme] ||= fetch(`assets/${name}-${theme}.svg`).then(r => { if (!r.ok) throw Error(r.status); return r.text(); });
+
+  function play(svg, id) {
+    const [cls, ms] = spots[id];
+    if (svg.classList.contains(cls)) return;
+    svg.classList.add(cls);
+    setTimeout(() => svg.classList.remove(cls), ms);
+    if (id === 'cupg') { spills++; hint.textContent = spills === 1 ? 'Spilled it. A refill is on the way.' : `Cups spilled: ${spills}`; }
+  }
+
+  // Each graphic gets its own shadow root so their styles and ids stay separate.
+  async function mount(host, theme) {
+    const text = await load(host.dataset.svg, theme);
+    if (root.dataset.theme !== theme) return;
+    const shadow = host.shadowRoot || host.attachShadow({ mode: 'open' });
+    shadow.innerHTML = '<style>svg{display:block;width:100%;height:auto}[role=button]:focus{outline:none}[role=button]:focus-visible{outline:3px solid #c5e478;outline-offset:2px}</style>' + text;
+    const svg = shadow.querySelector('svg');
+    svg.setAttribute('role', 'group');
+    for (const id in spots) {
+      const spot = svg.querySelector('#' + id);
+      if (!spot) continue;
+      spot.setAttribute('role', 'button'); spot.setAttribute('tabindex', '0'); spot.setAttribute('aria-label', spots[id][2]);
+      spot.addEventListener('click', () => play(svg, id));
+      spot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(svg, id); } });
+    }
+  }
+  const mountAll = theme => Promise.allSettled([...document.querySelectorAll('[data-svg]')].map(h => mount(h, theme)));
+
+  button.setAttribute('aria-checked', root.dataset.theme === 'dark');
+  button.addEventListener('click', async () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark', box = button.getBoundingClientRect();
+    root.style.setProperty('--x', box.left + box.width / 2 + 'px'); root.style.setProperty('--y', box.top + box.height / 2 + 'px');
+    await Promise.allSettled([...document.querySelectorAll('[data-svg]')].map(h => load(h.dataset.svg, theme)));
+    const apply = () => { root.dataset.theme = theme; button.setAttribute('aria-checked', theme === 'dark'); return mountAll(theme); };
+    document.startViewTransition ? document.startViewTransition(apply) : apply();
+    try { localStorage.setItem('theme', theme); } catch (e) {}
+  });
+  mountAll(root.dataset.theme);
+</script>
+</body>
+</html>

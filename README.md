@@ -1,12 +1,28 @@
 <p align="center">
+  <a href="https://bisvivek.github.io/bisVivek/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/switch-dark.svg" /><img src="assets/switch-light.svg" alt="Open the interactive version: switch between light and dark, spill the coffee, wake the cat" width="100%" /></picture></a>
+</p>
+
+<p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" /><img src="assets/hero-light.svg" alt="Vivek Bisht, full stack app developer. Coffee is poured into a glass cup and drops a sip with each project: 11Deeds, 11Jobs, 11Resume and PadelMagic." width="100%" /></picture>
 </p>
+
+<details>
+<summary><b>Click to spill the coffee</b></summary>
+<br />
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/spill-dark.svg" /><img src="assets/spill-light.svg" alt="The coffee cup tips over and spills down the page" width="100%" /></picture>
+</details>
 
 I'm a full stack application developer at Axe Consultancy Services LLC, where I build 11Deeds, 11Jobs and 11Resume.
 
 <p align="center">
   <a href="https://github.com/bisVivek/bisVivek/raw/main/Vivek-Bisht-Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/resume-dark.svg" /><img src="assets/resume-light.svg" alt="Download my resume as a PDF" width="100%" /></picture></a>
 </p>
+
+<details>
+<summary><b>Click to play with the cat</b></summary>
+<br />
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cat-dark.svg" /><img src="assets/cat-light.svg" alt="A cat jumps and plays with a ball of yarn" width="100%" /></picture>
+</details>
 
 ### Live projects
 
@@ -40,6 +56,12 @@ Also: [Shift Fiji](https://play.google.com/store/apps/details?id=com.application
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/journey-dark.svg" /><img src="assets/journey-light.svg" alt="Work history printed as a cafe receipt. Oct 2026 to now: Axe Consultancy Services LLC, full stack application developer. May to Oct 2026: Pearl Organisation, Flutter developer. Sep 2024 to Oct 2025: Ftechiz Solutions, Flutter developer." width="100%" /></picture>
 </p>
+
+<details>
+<summary><b>Click to make the robot dance</b></summary>
+<br />
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/robot-dark.svg" /><img src="assets/robot-light.svg" alt="A robot dances and throws confetti" width="100%" /></picture>
+</details>
 
 ### Tools I use
 
